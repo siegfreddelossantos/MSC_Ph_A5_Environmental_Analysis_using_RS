@@ -1,0 +1,104 @@
+How to install gdal and environment?
+
+STEP 1 - PUT EVERYTHING IN ONE FOLDER
+
+Make one folder, for example:  C:\Users\YourName\Documents\Project
+
+Put these inside it:
+
+    Project
+    |-- NDVI_SAVI_Land_Cover_Analysis.ipynb
+    |-- main.py
+    |-- environment.yml
+    |-- Land_Cover_images      (2 .tif files)
+    |-- Optical_images         (46 .tif files)
+
+Check that the file is called exactly "environment.yml"
+and not "environment.yml.txt".
+
+
+STEP 2 - OPEN THE ANACONDA PROMPT
+
+Click Start, type "Anaconda Prompt" and open it.
+A black window opens. The line starts with (base).
+
+
+STEP 3 - GO TO THE PROJECT FOLDER
+
+Type this (use your own folder path) and press Enter:
+
+    cd /d "C:\Users\YourName\Documents\Project"
+
+To check, type this and press Enter:
+
+    dir
+
+You should see environment.yml and the two image folders.
+
+
+STEP 4 - INSTALL THE ENVIRONMENT (ONLY THE FIRST TIME)
+
+This installs Python, gdal and all other packages from environment.yml.
+
+    conda env create -f environment.yml
+
+It takes 5 to 15 minutes. If it asks "Proceed ([y]/n)?", type y and press Enter.
+Wait until the line comes back, even if it seems stuck.
+
+
+STEP 5 - SWITCH TO THE ENVIRONMENT
+
+    conda activate ndvi_project
+
+The start of the line changes from (base) to (ndvi_project).
+
+
+STEP 6 - CHECK THAT GDAL WORKS
+
+    python -c "from osgeo import gdal; print(gdal.__version__)"
+
+If it prints a version number (for example 3.8.4), everything is installed.
+
+
+STEP 7 - OPEN JUPYTERLAB
+
+    jupyter lab
+
+JupyterLab opens in your web browser.
+Keep the black window open while you work.
+
+
+STEP 8 - RUN THE NOTEBOOK
+
+1. In JupyterLab, double-click NDVI_SAVI_Land_Cover_Analysis.ipynb (left panel).
+2. Click Kernel, then "Restart Kernel and Run All Cells".
+3. Wait about one minute. It is finished when the last cell prints "Task 10 done".
+4. The results are in a new folder called Output, inside the project folder.
+
+
+NEXT TIME
+
+Only steps 2, 3, 5 and 7 are needed:
+
+    cd /d "C:\Users\YourName\Documents\Project"
+    conda activate ndvi_project
+    jupyter lab
+
+
+IF SOMETHING GOES WRONG
+
+"No module named 'osgeo'"
+    You are still in (base). Do step 5, then open JupyterLab again (step 7).
+
+"EnvironmentFileNotFound"
+    You are not in the project folder. Do step 3 again.
+
+"prefix already exists" or "environment already exists"
+    It is already installed. Skip step 4 and continue with step 5.
+
+"Input folder not found" (in the notebook)
+    The notebook is not in the same folder as Land_Cover_images and
+    Optical_images. Check step 1.
+
+"name '...' is not defined" (in the notebook)
+    An earlier cell has not run. Use Kernel, "Restart Kernel and Run All Cells".

@@ -1,0 +1,14 @@
+# Environment for Environmental Programming - Project 5
+# Create it with:   conda env create -f environment.yml
+# Activate it with: conda activate ndvi_project
+name: ndvi_project
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - matplotlib
+  - gdal          # read and write the .tif images
+  - openpyxl      # needed by pandas to save .xlsx files
+  - jupyterlab    # run the Jupyter Notebook
